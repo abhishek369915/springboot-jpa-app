@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Management System - Student Profile</title>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+        <div class="logo">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <span>Dolphin Academy</span>
+        </div>
+        <ul class="menu">
+            <li class="menu-item" th:classappend="${isEdit} ? '' : ''">
+                <a th:href="@{/students}">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li class="menu-item" th:classappend="${isEdit} ? '' : 'active'">
+                <a th:href="@{/students/new}">
+                    <i class="fa-solid fa-user-plus"></i>
+                    <span>Add Student</span>
+                </a>
+            </li>
+        </ul>
+        <div class="sidebar-footer">
+            <p>v1.0 - JPA Engine</p>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        <header>
+            <div class="welcome-section">
+                <h1 th:text="${isEdit} ? 'Edit Student Profile' : 'Enroll New Student'">Student Profile</h1>
+                <p th:text="${isEdit} ? 'Modify academic scores and details for this student.' : 'Provide details to register a new student into the directory.'">Description</p>
+            </div>
+            <a th:href="@{/students}" class="btn btn-secondary">
+                <i class="fa-solid fa-arrow-left"></i> Back to Dashboard
+            </a>
+        </header>
+
+        <!-- Form Box -->
+        <section class="content-card form-container">
+            <h2 class="card-title" th:text="${isEdit} ? 'Modify Record' : 'Create Record'" style="margin-bottom: 2rem;">Profile Details</h2>
+
+            <form th:action="@{/students/save}" th:object="${student}" method="post">
+
+                <!-- Roll Number input -->
+                <div class="form-group">
+                    <label for="rollNo">Roll Number</label>
+                    <!-- For edits, keep input read-only but send value via hidden input -->
+                    <input th:if="${isEdit}" type="number" class="form-control" id="rollNoDisabled" th:value="*{rollNo}" disabled>
+                    <input th:if="${isEdit}" type="hidden" th:field="*{rollNo}">
+
+                    <!-- For new entries, editable input -->
+                    <input th:if="${not isEdit}" type="number" class="form-control" id="rollNo" th:field="*{rollNo}"
+                           placeholder="Enter unique Roll Number (e.g. 105)" required min="1">
+                </div>
+
+                <!-- Student Name input -->
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" class="form-control" id="name" th:field="*{name}"
+                           placeholder="Enter student's full name" required minlength="2" maxlength="50">
+                </div>
+
+                <!-- Marks input -->
+                <div class="form-group">
+                    <label for="marks">Academic Score / Marks (0 - 100)</label>
+                    <input type="number" class="form-control" id="marks" th:field="*{marks}"
+                           placeholder="Enter score (e.g. 88)" required min="0" max="100">
+                </div>
+
+                <!-- Action buttons -->
+                <div class="form-actions">
+                    <a th:href="@{/students}" class="btn btn-secondary">
+                        Cancel
+                    </a>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fa-solid fa-cloud-arrow-up"></i> Save Profile
+                    </button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+</body>
+</html>
